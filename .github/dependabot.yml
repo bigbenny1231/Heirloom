@@ -1,6 +1,9 @@
+# Routine version-update PRs are off (open-pull-requests-limit: 0, 2026-12-11).
+# Security updates are separate and not affected. Raise the limit to turn bumps back on.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
