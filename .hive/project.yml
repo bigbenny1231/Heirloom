@@ -1,0 +1,20 @@
+# .hive/project.yml: this repo's hive stage. Read from main only; a change is your approved PR.
+# Who merges a hive pull request once Bugbot, the checks and the hive's review pass: auto | small | ask.
+project: heirloom
+stage: demo                # frozen until results
+pro: true
+kit: 0.1.0
+frozen_until: null
+coordinator: on
+merge: auto               # the hive merges once Bugbot, the checks and its review all pass
+install: npm ci --ignore-scripts   # runs first, with network
+test: npm test   # runs sealed (no network from day 3)
+# test: not checked: repo not read here; confirm on day 1
+golive:                    # every box true before stage: live counts (the go-live checklist pull request)
+  acceptance_checks: false
+  prod_smoke_tests: false
+  error_watch: false
+  nightly_sweep: false
+  rollback_tested: false
+  secrets_in_place: false
+  watchdog_covers: false
